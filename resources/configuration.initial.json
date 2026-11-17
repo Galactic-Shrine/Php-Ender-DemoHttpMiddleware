@@ -1,0 +1,45 @@
+{
+    "schema": 1,
+    "parameters": {
+        "framework": {
+            "name": "Ender HTTP middleware",
+            "locale": "fr",
+            "locales": [
+                "fr",
+                "en"
+            ],
+            "middlewares": [
+                "App\\EventSubscriber\\RuntimeHeaderMiddleware"
+            ]
+        }
+    },
+    "modules": [],
+    "services": {
+        "App\\Controller\\ApiController": {
+            "class": "App\\Controller\\ApiController",
+            "arguments": []
+        },
+        "App\\EventSubscriber\\RuntimeHeaderMiddleware": {
+            "class": "App\\EventSubscriber\\RuntimeHeaderMiddleware",
+            "arguments": []
+        }
+    },
+    "commands": [],
+    "routes": {
+        "hello": {
+            "path": "/api/hello/{name}",
+            "controller": [
+                "App\\Controller\\ApiController",
+                "Hello"
+            ]
+        },
+        "health": {
+            "path": "/health/live",
+            "controller": [
+                "App\\Controller\\ApiController",
+                "Health"
+            ]
+        }
+    },
+    "environments": []
+}
